@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SecOps &amp; Release Cockpit</title>
+<style>
+:root{color-scheme:light dark;--bg-1:var(--color-background-primary,light-dark(#ffffff,#0b0f14));--bg-2:var(--color-background-secondary,light-dark(#f8fafc,#141a22));--bg-3:var(--color-background-tertiary,light-dark(#eef2f6,#1c2430));--fg-1:var(--color-text-primary,light-dark(#0f172a,#f8fafc));--fg-2:var(--color-text-secondary,light-dark(#334155,#cbd5e1));--bd:var(--color-border-primary,light-dark(#475569,#8fa3bf));--ring:var(--color-ring-primary,light-dark(#0c4a6e,#7dd3fc));--ok:var(--color-text-success,light-dark(#14532d,#6ee7b7));--warn:var(--color-text-warning,light-dark(#713f12,#fcd34d));--bad:var(--color-text-danger,light-dark(#7f1d1d,#fca5a5));--font:var(--font-sans,system-ui,sans-serif)}
+[data-theme="light"]{color-scheme:light}[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:clip;background:var(--bg-1);color:var(--fg-1);font:1rem/1.5 var(--font);font-variant-numeric:tabular-nums}
+main{padding:.75rem;display:grid;gap:.75rem}.panels{display:grid;gap:.75rem}@media(min-width:640px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+header,.card{background:var(--bg-2);border:1px solid var(--bd);border-radius:.5rem;padding:.75rem;min-width:0;max-inline-size:none}
+header{background:var(--bg-3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+h1{font-size:1.125rem;margin:0}h2{font-size:1rem;margin:0 0 .5rem 0}.meta,th,label,.badge,time{font-size:.875rem;line-height:1.4;color:var(--fg-2)}
+button,select{min-height:2.75rem;min-width:2.75rem;padding:.375rem .625rem;font:1rem/1.4 var(--font);color:var(--fg-1);background:var(--bg-3);border:1px solid var(--bd);border-radius:.375rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.between{justify-content:space-between}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem;margin-bottom:.75rem}
+.metric{padding:.5rem;border:1px solid var(--bd);border-radius:.375rem;background:var(--bg-1)}.val{font-size:1rem;font-weight:700;color:var(--fg-1)}
+pre{margin:.5rem 0;padding:.625rem;background:var(--bg-1);border:1px solid var(--bd);border-radius:.375rem;overflow-wrap:anywhere;white-space:pre-wrap;font-size:.875rem}
+.tbl-wrap{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.375rem .25rem;border-bottom:1px solid var(--bd);font-size:1rem;overflow-wrap:anywhere}th{font-size:.875rem}
+.badge{font-weight:700;padding:.25rem .5rem;border-radius:.25rem;border:1px solid var(--bd)}
+[data-lock="LOCKED"],[data-tone="warn"]{color:var(--warn)}[data-lock="UNLOCKED"],[data-tone="ok"]{color:var(--ok)}[data-tone="bad"]{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style id="host-vars"></style></head><body><main>
+<header><div><h1>SecOps &amp; Release Cockpit</h1><time id="ts" datetime="">Awaiting snapshot</time></div>
+  <div class="row"><span id="lock-badge" class="badge" role="status" data-testid="ios-lock-badge" data-lock="UNLOCKED">UNLOCKED</span><button id="refresh-btn" type="button" data-testid="refresh-btn">Refresh Snapshot</button></div></header>
+<div class="panels">
+  <section class="card" aria-labelledby="p1-h"><h2 id="p1-h">SecOps Sentinel Soak &amp; Dry-Run Controls</h2><div id="metrics" class="grid2" data-testid="soak-metrics"></div>
+    <label for="mode-select">Emergency Dry-Run Preview Mode</label>
+    <div class="row"><select id="mode-select" data-testid="emergency-mode-select"></select><button id="copy-btn" type="button" data-testid="copy-dryrun-btn">Copy Dry-Run</button></div>
+    <pre><code id="dryrun-code" data-testid="dryrun-preview">scripts/Invoke-SentinelEmergencyControls.ps1 -Mode LowerToShadow -DryRun -TimeoutMs 48000 -StepTimeoutMs 15000</code></pre>
+    <div id="live-msg" class="meta" role="status" aria-live="polite"></div></section>
+  <section class="card" aria-labelledby="p2-h"><div class="row between"><h2 id="p2-h">Cross-Repo Blackboard &amp; Open Doors</h2><button id="ctx-btn" type="button" data-testid="attach-context-btn" hidden>Attach Gate Context</button></div>
+    <div class="tbl-wrap"><table data-testid="blackboard-table"><thead><tr><th scope="col">Repo</th><th scope="col">Asks</th><th scope="col">AAR</th><th scope="col">Queue</th></tr></thead><tbody id="bb-rows"></tbody></table></div></section>
+</div></main><script>
+(() => {
+  let seq = 1, latest = null;
+  const pending = new Map(), allowedVar = /^(--color-[a-z-]+|--font-sans)$/, safeVal = /^[#a-zA-Z0-9(),.\s%-]+$/;
+  const el = (id) => document.getElementById(id), say = (msg) => { el("live-msg").textContent = msg; };
+  const mk = (t, txt) => { const n = document.createElement(t); if (txt !== undefined) n.textContent = String(txt); return n; };
+  const post = (msg) => window.parent.postMessage({ jsonrpc: "2.0", ...msg }, "*");
+  const rpc = (method, params) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); post({ id, method, params }); });
+  function applyHostContext(ctx) {
+    if (!ctx) return;
+    if (ctx.theme === "light" || ctx.theme === "dark") document.documentElement.dataset.theme = ctx.theme;
+    const vars = ctx.styles && ctx.styles.variables;
+    if (vars && typeof vars === "object") {
+      const rules = Object.entries(vars).filter(([k, v]) => allowedVar.test(k) && safeVal.test(String(v))).map(([k, v]) => `${k}:${v}`).join(";");
+      el("host-vars").textContent = rules ? `:root{${rules}}` : "";
+    }
+  }
+  function render(snap) {
+    if (!snap) return; latest = snap; el("refresh-btn").setAttribute("aria-busy", "false");
+    el("ts").textContent = `${snap.generated_at_utc} | Endor: ${snap.partner_mcp.endor_labs}`; el("ts").setAttribute("datetime", snap.generated_at_utc);
+    const lb = el("lock-badge"); lb.textContent = `iOS: ${snap.mobile_lock.badge}`; lb.dataset.lock = snap.mobile_lock.badge;
+    const s = snap.sentinel_soak, cards = [["Rollout & Soak", `${s.rollout_mode} (${s.target_soak_days}d / >=${s.min_soak_runs} runs)`], ["Budget & AI Cap", `<=${s.promotion_spend_gate_usd}/${s.monthly_budget_cap_usd} USD | ${s.ai_subcap_usd} USD AI`], ["DOOR-07a WAF", s.crs422_gate], ["Canary Target", s.canary_gate]];
+    el("metrics").replaceChildren(...cards.map(([k, v]) => { const d = mk("div"); d.className = "metric"; const vEl = mk("div", v); vEl.className = "val"; d.append(mk("div", k), vEl); return d; }));
+    const sel = el("mode-select"); if (!sel.options.length) (snap.emergency_preview.modes || []).forEach((m) => sel.append(new Option(m, m)));
+    sel.value = snap.emergency_preview.selected_mode; el("dryrun-code").textContent = snap.emergency_preview.dryrun_command;
+    el("bb-rows").replaceChildren(...(snap.blackboards || []).map((r) => {
+      const tr = mk("tr"), th = mk("th", r.repo), tdA = mk("td", r.open_escalations), tdL = mk("td", r.open_lessons), tdB = mk("td"), btn = mk("button", "Open queue.md");
+      th.scope = "row"; tdA.dataset.tone = r.open_escalations > 0 ? "warn" : "ok"; tdL.dataset.tone = r.open_lessons > 5 ? "bad" : "ok";
+      btn.type = "button"; btn.dataset.testid = "open-queue-btn";
+      btn.addEventListener("click", () => rpc("com.google.antigravity/toggle-aux-pane", { tabType: "fileView", uri: r.queue_uri }).then((res) => { if (res && res.isError) say("Side pane unavailable on global surface; inspect team/queue.md in workspace."); }).catch(() => say("Side pane toggle unsupported on this surface.")));
+      tdB.append(btn); tr.append(th, tdA, tdL, tdB); return tr;
+    }));
+  }
+  window.addEventListener("message", (ev) => {
+    if (ev.source && ev.source !== window.parent) return;
+    const m = ev.data; if (!m || m.jsonrpc !== "2.0") return;
+    if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); return m.error ? p.rej(m.error) : p.res(m.result); }
+    if (m.method === "ui/notifications/tool-result" && m.params) { if (m.params.isError) { el("refresh-btn").setAttribute("aria-busy", "false"); say("Snapshot tool returned an error; click Refresh Snapshot to retry."); } else render(m.params.structuredContent); }
+    if (m.method === "ui/notifications/host-context-changed") applyHostContext(m.params);
+  });
+  const refresh = () => rpc("tools/call", { name: "cockpit_refresh_snapshot", arguments: { mode: el("mode-select").value || "LowerToShadow" } }).then((r) => render(r && r.structuredContent)).catch(() => { el("refresh-btn").setAttribute("aria-busy", "false"); say("Refresh failed; check gia-ops-cockpit in MCP Servers."); });
+  el("refresh-btn").addEventListener("click", () => { el("refresh-btn").setAttribute("aria-busy", "true"); refresh(); });
+  el("mode-select").addEventListener("change", () => refresh());
+  el("copy-btn").addEventListener("click", () => (navigator.clipboard ? navigator.clipboard.writeText(el("dryrun-code").textContent) : Promise.resolve()).then(() => say("Copied read-only -DryRun preview command.")).catch(() => say("Select command text above to copy.")));
+  el("ctx-btn").addEventListener("click", () => { if (!latest) return; rpc("ui/update-model-context", { content: [{ type: "text", text: `SecOps Soak=${latest.sentinel_soak.rollout_mode}; Open Escalations=${latest.totals.open_escalations}; iOS Lock=${latest.mobile_lock.badge}`, _meta: { "com.google.antigravity/ui": { label: "SecOps & Blackboard Posture", description: "Read-only Sentinel soak and open escalation counts" } } }] }).then(() => say("Attached posture summary pill to next prompt.")).catch(() => say("Model context attachment unavailable on this surface.")); });
+  rpc("ui/initialize", { protocolVersion: "2025-01-09", appInfo: { name: "gia-ops-cockpit", version: "1.0.0" }, appCapabilities: { availableDisplayModes: ["inline"] } }).then((res) => { const caps = (res && res.hostCapabilities) || {}; el("ctx-btn").hidden = !caps.updateModelContext; applyHostContext(res && res.hostContext); post({ method: "ui/notifications/initialized" }); }).catch(() => say("Host handshake failed; reload cockpit pane."));
+})();
+</script></body></html>
