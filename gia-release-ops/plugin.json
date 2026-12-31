@@ -1,0 +1,16 @@
+{
+  "name": "gia-release-ops",
+  "displayName": "GIA Release Ops",
+  "version": "1.1.0",
+  "description": "Staged GCP Cloud Run cutover, reversible Cloud SQL 18.6 migrations, 12-check OWASP 2025 canary gates, two-account GitHub PR promotion, single-email viewer/tester seat lifecycle automation, and Mixed-Door partner MCP governance.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Daniel Weaver"
+  },
+  "suggestedPrompts": [
+    "Provision a new beta viewer or Vault Tester seat from an email address with dry-run verification",
+    "Run the offline Cloud SQL 18.6 migration verifier and staging release readiness check",
+    "Audit our 12-check OWASP 2025 canary smoke suite and rollback posture before cutover",
+    "Evaluate a partner MCP plugin under the Mixed-Door STRIDE and token-egress gate"
+  ]
+}

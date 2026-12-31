@@ -1,0 +1,5 @@
+# CODEOWNERS - Human controller review (@danieljweaver-controller) required on all one-way paths
+/team/INTENT.md @danieljweaver-controller
+/team/doors.json @danieljweaver-controller
+/CODEOWNERS @danieljweaver-controller
+/.github/workflows/ @danieljweaver-controller

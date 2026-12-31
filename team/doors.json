@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "hcit_enabled": false,
+  "investment_enabled": false,
+  "max_overdue_lessons": 5,
+  "max_slice_loc": 100,
+  "protected_files": [
+    "team/INTENT.md",
+    "team/doors.json",
+    "CODEOWNERS",
+    ".github/CODEOWNERS",
+    "plugin.json",
+    "hooks.json"
+  ],
+  "protected_globs": [
+    ".github/workflows/*"
+  ],
+  "hcit_protected_globs": [
+    "phi/*",
+    "hipaa/*",
+    "cms/*",
+    "evv/*",
+    "clearinghouse/*",
+    "*/evv/*",
+    "*/phi/*",
+    "*/hipaa/*",
+    "*/cms/*",
+    "*/clearinghouse/*"
+  ],
+  "investment_protected_globs": [
+    "orders/*",
+    "broker_live/*",
+    "trade_exec/*",
+    "*/orders/*",
+    "*/broker_live/*",
+    "*/trade_exec/*"
+  ]
+}
