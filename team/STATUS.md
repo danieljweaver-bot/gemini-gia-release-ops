@@ -2,8 +2,8 @@
 
 | Metric | Value |
 |---|---|
-| Total Recorded Lanes | 19 |
-| Total Gate Critiques | 26 |
+| Total Recorded Lanes | 21 |
+| Total Gate Critiques | 30 |
 | Open One-Way Escalations | 1 |
 | Blocked One-Way Attempts | 0 |
 | Open AAR Lessons | 0 |
@@ -13,6 +13,8 @@
 
 | ID | Unit | Slice | Role | Tier | Status | Summary |
 |---|---|---|---|---|---|---|
+| 21 | U-ONBOARD | S2B-POSIX-SDK | `security-engineer` | `flash` | COMPLETED | Hardened sdk_path_guard.py against foreign UNC file:// authorities and Windows drive-letter URIs/paths on POSIX hosts, verified with os.name=posix unit tests. |
+| 20 | U-ONBOARD | S2A-POSIX-MOBILE | `security-engineer` | `flash` | COMPLETED | Normalized Windows backslashes and blocked Windows drive paths on POSIX hosts in mobile_and_starter_guard.py so Linux CI and cross-OS payloads resolve identically. |
 | 19 | U-ONBOARD | S1C-ONBOARD-PR | `release-ops` | `flash` | COMPLETED | Remediated BF-ONBOARD-04,07 and Nits 3..5: single-carrier Complete-GiaReleaseOpsOnboarding.ps1 enforcing pre-push open-PR and APPROVED checks (L#33, L#64), run list CI gate, and v1.1.0 PR metadata. |
 | 18 | U-ONBOARD | S1B-GIT-INIT | `release-ops` | `flash` | COMPLETED | Remediated BF-ONBOARD-03,05,06,07: extracted single-carrier Initialize-GiaReleaseOpsGit.ps1 with ProcessStartInfo git config, quoted CredHelper, strict branches JSON + ancestor check on baseline main, and fail-closed active Protect main ruleset verification. |
 | 17 | U-ONBOARD | S1A-PAT-ROTATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-ONBOARD-01,02,08: fail-closed protocol/host/path in .git-cred-gemini.ps1 and atomic 40..256-char ASCII BSTR validation + try/finally clipboard wipe in Rotate-GeminiAgentsPat.ps1. |
@@ -37,6 +39,10 @@
 
 | ID | Unit | Slice | Gate | Reviewer | Verdict | Failed Checks |
 |---|---|---|---|---|---|---|
+| 30 | U-ONBOARD | S2B-POSIX-SDK | G4 | `red-gm` | **PASS** | None |
+| 29 | U-ONBOARD | S2A-POSIX-MOBILE | G4 | `red-gm` | **PASS** | None |
+| 28 | U-ONBOARD | S2B-POSIX-SDK | G3 | `static_gate` | **PASS** | None |
+| 27 | U-ONBOARD | S2A-POSIX-MOBILE | G3 | `static_gate` | **PASS** | None |
 | 26 | U-ONBOARD | S1C-ONBOARD-PR | G4 | `red-gm` | **PASS** | None |
 | 25 | U-ONBOARD | S1B-GIT-INIT | G4 | `red-gm` | **PASS** | None |
 | 24 | U-ONBOARD | S1A-PAT-ROTATE | G4 | `red-gm` | **PASS** | None |
@@ -58,7 +64,3 @@
 | 8 | U-SESS1 | ALL | G4 | `red-gm` | **FAIL** | Functional,Stable,Usable,Secure,Interoperable |
 | 7 | U-SESS1 | S1E | G3 | `static_gate` | **PASS** | None |
 | 6 | U-SESS1 | S1D2 | G3 | `static_gate` | **PASS** | None |
-| 5 | U-SESS1 | S1D1 | G3 | `static_gate` | **PASS** | None |
-| 4 | U-SESS1 | S1C | G3 | `static_gate` | **PASS** | None |
-| 3 | U-SESS1 | S1B | G3 | `static_gate` | **PASS** | None |
-| 2 | U-SESS1 | S1A | G3 | `static_gate` | **PASS** | None |

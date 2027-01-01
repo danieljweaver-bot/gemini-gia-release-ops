@@ -17,6 +17,7 @@
 - Verified `gemini-agents-pat.dpapi` is a fine-grained repository-scoped PAT (`HTTP 403` on `POST /user/repos`), recorded `@danieljweaver-controller` `APPROVED` ruling on Ask `#2`, and pre-wired local `origin` and `.git-cred-gemini.ps1`.
 - Cold-context `red-gm` (`c0bf3d78`, `Gemini Neon (High)`) Pass 1 surfaced `8` real defects (`BF-ONBOARD-01..08`), including fail-open missing-`path` credential scope, UTF-16LE BSTR byte-vs-char floor math, fail-open ruleset checks, and pre-push PR ordering (`L#33, L#64`).
 - Decomposed `U-ONBOARD` into three single-carrier PowerShell slices (`39`, `89`, `85` eff LOC, zero semicolons) with real `Language.Parser::ParseFile` AST checks (catching an unbraced `$ControllerLogin:` interpolation bug) and achieved `red-gm` Pass 2 `9 / 9 PASS`.
+- Upon initial `integration` push (`cf68d44`), `L#33` pre-PR CI caught two Windows-vs-POSIX path canonicalization gaps on `ubuntu-latest` (`run 53157430697`); shipped `S2A-POSIX-MOBILE` (`87` eff LOC) and `S2B-POSIX-SDK` (`83` eff LOC) with `red-gm` `9 / 9 PASS`.
 
 ## 3. What Was Right or Wrong, and Why?
 

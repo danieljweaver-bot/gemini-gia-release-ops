@@ -9,7 +9,7 @@ Behavior:
 
 from __future__ import annotations
 
-import re, sys
+import os, re, sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -38,21 +38,32 @@ def safe_home_posix() -> str:
         return ""
 
 
+def _has_drive(text: str) -> bool:
+    return len(text) >= 2 and text[1] == ":" and text[0].isalpha()
+
+
 def resolve_file_uri_or_path(raw_val: str, workspace_root: Path) -> Path:
     """Canonicalize a local path or case-insensitive file:// URI relative to workspace_root."""
-    val = raw_val.strip()
+    val = raw_val.strip().replace("\\", "/")
     if val.lower().startswith("file:"):
         parsed = urlparse(val)
-        netloc = "" if parsed.netloc.lower() in ("", "localhost") else f"//{parsed.netloc}"
-        if len(parsed.netloc) == 2 and parsed.netloc[1] == ":":
-            raw_p = Path(f"{parsed.netloc}{url2pathname(parsed.path)}")
+        if parsed.netloc.lower() not in ("", "localhost"):
+            if os.name == "nt" and _has_drive(parsed.netloc):
+                raw_p = Path(f"{parsed.netloc}{url2pathname(parsed.path)}")
+            else:
+                raise ValueError(f"Foreign or cross-OS file URI authority denied: {parsed.netloc}")
         else:
-            raw_p = Path(url2pathname(f"{netloc}{parsed.path}"))
+            p_str = url2pathname(parsed.path)
+            if os.name != "nt" and _has_drive(p_str.lstrip("/")):
+                raise ValueError("Windows drive-letter file URI denied on POSIX host.")
+            raw_p = Path(p_str)
+    elif os.name != "nt" and _has_drive(val):
+        raise ValueError("Windows drive-letter path denied on POSIX host.")
     elif val.startswith("~"):
         home = safe_home_posix()
         if not home:
             raise OSError("Home directory unavailable for '~' expansion.")
-        raw_p = Path(home) / val[1:].lstrip("/\\")
+        raw_p = Path(home) / val[1:].lstrip("/")
     else:
         raw_p = Path(val)
     return (raw_p if raw_p.is_absolute() else (workspace_root / raw_p)).resolve()

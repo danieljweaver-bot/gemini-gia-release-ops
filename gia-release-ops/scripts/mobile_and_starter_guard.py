@@ -9,7 +9,7 @@ Behavior:
 
 from __future__ import annotations
 
-import json, sys
+import json, os, sys
 from pathlib import Path
 from typing import Any
 
@@ -29,11 +29,12 @@ _GCLOUD_READONLY = {"describe", "list", "help", "version", "info", "get-iam-poli
 
 def _is_allowed_mobile_note(raw_path: str, cwd: str, ws: Path) -> bool:
     """Verify resolved Path lies inside <workspace_repo>/team/*.md and excludes constitutional files."""
-    if not raw_path.strip():
+    norm_raw, norm_cwd = raw_path.strip().replace("\\", "/"), cwd.strip().replace("\\", "/")
+    if not norm_raw or (os.name != "nt" and len(norm_raw) >= 2 and norm_raw[1] == ":" and norm_raw[0].isalpha()):
         return False
     try:
-        base = Path(cwd).resolve() if cwd.strip() else ws
-        cand = (Path(raw_path) if Path(raw_path).is_absolute() else (base / raw_path)).resolve()
+        base = Path(norm_cwd).resolve() if norm_cwd else ws
+        cand = (Path(norm_raw) if Path(norm_raw).is_absolute() else (base / norm_raw)).resolve()
     except (OSError, ValueError):
         return False
     if cand.suffix.lower() != ".md" or cand.name.lower() in {"intent.md", "doors.json"} or "mobile_readonly_lock" in cand.as_posix().lower():
@@ -66,7 +67,7 @@ def check_ios_mobile_lock(payload: dict[str, Any], locked: bool, workspace_root:
     for seg in segs:
         if ">" in seg or ">>" in seg:
             return "BUILD-02 iOS Mobile Lock: shell output redirection (> / >>) is blocked on mobile."
-        stem = Path(seg[0]).stem.lower()
+        stem = Path(seg[0].replace("\\", "/")).stem.lower()
         if stem in _MUTATION_VERBS:
             return f"BUILD-02 iOS Mobile Lock: mutating or external '{stem}' command is blocked on mobile."
         if stem in ("python", "python3", "py", "node", "ruby", "perl") and any(f in seg[1:] for f in ("-c", "-e", "--eval")):

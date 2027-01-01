@@ -120,6 +120,11 @@ class SdkSecurityHarnessTests(unittest.TestCase):
         self.assertTrue(hooks.pre_tool_call_decide("finish", {"output": "clean summary"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "FILE:///C:/Windows/win.ini"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://C:/Windows/win.ini"})["allow"])
+        self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://evil.example/share/secret.txt"})["allow"])
+        with patch("sdk_path_guard.os.name", "posix"):
+            self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://C:/Windows/win.ini"})["allow"])
+            self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "FILE:///C:/Windows/win.ini"})["allow"])
+            self.assertFalse(hooks.pre_tool_call_decide("read_file", {"path": r"C:\Windows\win.ini"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("find_file", {"paths": ["docs/notes.md", "../../etc/passwd"]})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("search_directory", {"cwd": "../outside"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("search_web", {"query": "lookup sk-ant-api03-abcdefgh12345"})["allow"])
