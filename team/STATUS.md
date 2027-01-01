@@ -2,9 +2,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Recorded Lanes | 15 |
-| Total Gate Critiques | 18 |
-| Open One-Way Escalations | 2 |
+| Total Recorded Lanes | 19 |
+| Total Gate Critiques | 26 |
+| Open One-Way Escalations | 1 |
 | Blocked One-Way Attempts | 0 |
 | Open AAR Lessons | 0 |
 | Coordinator Token Share | 0.0% (0 / 0) |
@@ -13,6 +13,10 @@
 
 | ID | Unit | Slice | Role | Tier | Status | Summary |
 |---|---|---|---|---|---|---|
+| 19 | U-ONBOARD | S1C-ONBOARD-PR | `release-ops` | `flash` | COMPLETED | Remediated BF-ONBOARD-04,07 and Nits 3..5: single-carrier Complete-GiaReleaseOpsOnboarding.ps1 enforcing pre-push open-PR and APPROVED checks (L#33, L#64), run list CI gate, and v1.1.0 PR metadata. |
+| 18 | U-ONBOARD | S1B-GIT-INIT | `release-ops` | `flash` | COMPLETED | Remediated BF-ONBOARD-03,05,06,07: extracted single-carrier Initialize-GiaReleaseOpsGit.ps1 with ProcessStartInfo git config, quoted CredHelper, strict branches JSON + ancestor check on baseline main, and fail-closed active Protect main ruleset verification. |
+| 17 | U-ONBOARD | S1A-PAT-ROTATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-ONBOARD-01,02,08: fail-closed protocol/host/path in .git-cred-gemini.ps1 and atomic 40..256-char ASCII BSTR validation + try/finally clipboard wipe in Rotate-GeminiAgentsPat.ps1. |
+| 16 | U-ONBOARD | S1-ONBOARD | `release-ops` | `flash` | COMPLETED | Prepared Protect main ruleset JSON matching gemini-agent-team 28349414, L#37 DPAPI PAT rotation helper, and idempotent Complete-GiaReleaseOpsOnboarding.ps1 (85 eff LOC); 17/17 tests OK. |
 | 15 | U-SESS2 | S2G-REMEDIATE-SDK | `security-engineer` | `flash` | COMPLETED | Remediated BF-SESS2-10 via single-carrier sdk_hook_adapters.py (68 LOC) and sdk_security_harness.py (76 LOC): policy.workspace_only([workspace_root]), 10 async @hooks.<phase> adapters returning HookResult/QuestionHookResult/StopHookResult, fail-closed ToolCall/StopArgs unpacking, decoupled string-only post_turn + cumulative record_total_usage delta metering, and BuiltinTools.FINISH allowlist; 15/15 tests OK |
 | 14 | U-SESS2 | S2F-REMEDIATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-SESS2-03..05 and Nit 2 across single-carrier slices sdk_scrub_and_budget.py (71 LOC), sdk_path_guard.py (74 LOC), and sdk_security_harness.py (77 LOC): urlparse+url2pathname file:// guard, recursive list/dict args, search_web INV-01 egress block, truncated PEM/dollars/ya29/github_pat/case-insensitive billing scrub, NaN/bool meter checks, real LocalAgentConfig instantiation, and on_session_end buffer clear; 15/15 tests OK |
 | 13 | U-SESS2 | S2C | `security-engineer` | `flash` | COMPLETED | Authored read-only CLI plugin auditors secops-soak-auditor and hcit-rls-auditor |
@@ -33,6 +37,14 @@
 
 | ID | Unit | Slice | Gate | Reviewer | Verdict | Failed Checks |
 |---|---|---|---|---|---|---|
+| 26 | U-ONBOARD | S1C-ONBOARD-PR | G4 | `red-gm` | **PASS** | None |
+| 25 | U-ONBOARD | S1B-GIT-INIT | G4 | `red-gm` | **PASS** | None |
+| 24 | U-ONBOARD | S1A-PAT-ROTATE | G4 | `red-gm` | **PASS** | None |
+| 23 | U-ONBOARD | S1C-ONBOARD-PR | G3 | `static_gate` | **PASS** | None |
+| 22 | U-ONBOARD | S1B-GIT-INIT | G3 | `static_gate` | **PASS** | None |
+| 21 | U-ONBOARD | S1A-PAT-ROTATE | G3 | `static_gate` | **PASS** | None |
+| 20 | U-ONBOARD | S1-ONBOARD | G4 | `red-gm` | **FAIL** | Functional,Stable,Scalable,Secure,Interoperable,On time,Within budget |
+| 19 | U-ONBOARD | S1-ONBOARD | G3 | `static_gate` | **PASS** | None |
 | 18 | U-SESS2 | S2G-REMEDIATE-SDK | G4 | `red-gm` | **PASS** | None |
 | 17 | U-SESS2 | S2G-REMEDIATE-SDK | G3 | `static_gate` | **PASS** | None |
 | 16 | U-SESS2 | S2F-REMEDIATE | G4 | `red-gm` | **FAIL** | Functional,Stable,Secure,Interoperable |
@@ -50,4 +62,3 @@
 | 4 | U-SESS1 | S1C | G3 | `static_gate` | **PASS** | None |
 | 3 | U-SESS1 | S1B | G3 | `static_gate` | **PASS** | None |
 | 2 | U-SESS1 | S1A | G3 | `static_gate` | **PASS** | None |
-| 1 | U-SESS1 | G1-UX | G3 | `static_gate` | **PASS** | None |
