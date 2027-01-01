@@ -2,8 +2,8 @@
 
 | Metric | Value |
 |---|---|
-| Total Recorded Lanes | 9 |
-| Total Gate Critiques | 10 |
+| Total Recorded Lanes | 15 |
+| Total Gate Critiques | 18 |
 | Open One-Way Escalations | 1 |
 | Blocked One-Way Attempts | 0 |
 | Open AAR Lessons | 0 |
@@ -13,6 +13,12 @@
 
 | ID | Unit | Slice | Role | Tier | Status | Summary |
 |---|---|---|---|---|---|---|
+| 15 | U-SESS2 | S2G-REMEDIATE-SDK | `security-engineer` | `flash` | COMPLETED | Remediated BF-SESS2-10 via single-carrier sdk_hook_adapters.py (68 LOC) and sdk_security_harness.py (76 LOC): policy.workspace_only([workspace_root]), 10 async @hooks.<phase> adapters returning HookResult/QuestionHookResult/StopHookResult, fail-closed ToolCall/StopArgs unpacking, decoupled string-only post_turn + cumulative record_total_usage delta metering, and BuiltinTools.FINISH allowlist; 15/15 tests OK |
+| 14 | U-SESS2 | S2F-REMEDIATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-SESS2-03..05 and Nit 2 across single-carrier slices sdk_scrub_and_budget.py (71 LOC), sdk_path_guard.py (74 LOC), and sdk_security_harness.py (77 LOC): urlparse+url2pathname file:// guard, recursive list/dict args, search_web INV-01 egress block, truncated PEM/dollars/ya29/github_pat/case-insensitive billing scrub, NaN/bool meter checks, real LocalAgentConfig instantiation, and on_session_end buffer clear; 15/15 tests OK |
+| 13 | U-SESS2 | S2C | `security-engineer` | `flash` | COMPLETED | Authored read-only CLI plugin auditors secops-soak-auditor and hcit-rls-auditor |
+| 12 | U-SESS2 | S2B | `security-engineer` | `flash` | COMPLETED | Built headless 9-hook + stop google.antigravity security policy harness |
+| 11 | U-SESS2 | S2A | `security-engineer` | `flash` | COMPLETED | Built L#40/L#60 ISO FX-safe INV-01 scrubber and RLock VertexAuditBudgetMeter |
+| 10 | U-SESS2 | G1-SEC | `security-engineer` | `flash` | COMPLETED | Authored Gate 1 STRIDE, OWASP LLM01..10, ASI01..10, and INV-01 threat model for BUILD-04 (9-hook SDK harnesses, VertexAuditBudgetMeter, read-only CLI auditors) and BUILD-05 (Clean-Room Referee, Zero-Facade Gate, Aletheia/Neon falsifier); static_gate.py --skip-tests PASS. |
 | 9 | U-SESS1 | S1F-REMEDIATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-U-SESS1-01..05 and all 3 nits (aar_lessons query, shell_lexer wrapper/redirection/EncodedCommand guard, Path.resolve team/*.md boundary, Starter Tier env/express checks, and UI ev.source/320px/3px focus) |
 | 8 | U-SESS1 | S1E | `tech-writer` | `flash` | COMPLETED | Authored iOS Remote Control, Cockpit MCP App, and Starter Tier firewall skill |
 | 7 | U-SESS1 | S1D2 | `security-engineer` | `flash` | COMPLETED | Built fail-closed BUILD-02 iOS Mobile Remote Control PreToolUse lock |
@@ -27,6 +33,14 @@
 
 | ID | Unit | Slice | Gate | Reviewer | Verdict | Failed Checks |
 |---|---|---|---|---|---|---|
+| 18 | U-SESS2 | S2G-REMEDIATE-SDK | G4 | `red-gm` | **PASS** | None |
+| 17 | U-SESS2 | S2G-REMEDIATE-SDK | G3 | `static_gate` | **PASS** | None |
+| 16 | U-SESS2 | S2F-REMEDIATE | G4 | `red-gm` | **FAIL** | Functional,Stable,Secure,Interoperable |
+| 15 | U-SESS2 | S2F-REMEDIATE | G3 | `static_gate` | **PASS** | None |
+| 14 | U-SESS2 | ALL | G4 | `red-gm` | **FAIL** | Functional,Stable,Secure,Interoperable,Within budget |
+| 13 | U-SESS2 | S2C | G3 | `static_gate` | **PASS** | None |
+| 12 | U-SESS2 | S2B | G3 | `static_gate` | **PASS** | None |
+| 11 | U-SESS2 | S2A | G3 | `static_gate` | **PASS** | None |
 | 10 | U-SESS1 | ALL | G4 | `red-gm` | **PASS** | None |
 | 9 | U-SESS1 | S1F-REMEDIATE | G3 | `static_gate` | **PASS** | None |
 | 8 | U-SESS1 | ALL | G4 | `red-gm` | **FAIL** | Functional,Stable,Usable,Secure,Interoperable |
