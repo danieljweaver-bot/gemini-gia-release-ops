@@ -4,7 +4,7 @@
 |---|---|
 | Total Recorded Lanes | 15 |
 | Total Gate Critiques | 18 |
-| Open One-Way Escalations | 1 |
+| Open One-Way Escalations | 2 |
 | Blocked One-Way Attempts | 0 |
 | Open AAR Lessons | 0 |
 | Coordinator Token Share | 0.0% (0 / 0) |
