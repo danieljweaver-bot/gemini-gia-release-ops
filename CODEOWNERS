@@ -3,3 +3,6 @@
 /team/doors.json @danieljweaver-controller
 /CODEOWNERS @danieljweaver-controller
 /.github/workflows/ @danieljweaver-controller
+/gia-release-ops/plugin.json @danieljweaver-controller
+/gia-release-ops/rules/AGENTS.md @danieljweaver-controller
+/scripts/ @danieljweaver-controller

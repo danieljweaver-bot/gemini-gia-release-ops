@@ -48,7 +48,7 @@ def resolve_file_uri_or_path(raw_val: str, workspace_root: Path) -> Path:
     if val.lower().startswith("file:"):
         parsed = urlparse(val)
         if parsed.netloc.lower() not in ("", "localhost"):
-            if os.name == "nt" and _has_drive(parsed.netloc):
+            if os.name == "nt" and len(parsed.netloc) == 2 and _has_drive(parsed.netloc):
                 raw_p = Path(f"{parsed.netloc}{url2pathname(parsed.path)}")
             else:
                 raise ValueError(f"Foreign or cross-OS file URI authority denied: {parsed.netloc}")

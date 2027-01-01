@@ -31,7 +31,7 @@ def check_starter_tier_firewall(command: str, cwd: str = "") -> str | None:
     hits_prod = any(t in cmd_low or t in cwd_low for t in _PROD_TARGETS)
     in_sandbox = "crucible-sandbox" in cwd_low or "crucible-starter" in cmd_low
     for seg in segs:
-        joined, stem = " ".join(seg), Path(seg[0]).stem.lower()
+        joined, stem = " ".join(seg), Path(seg[0].replace("\\", "/")).stem.lower()
         if stem == "gcloud" and "onboarding" in seg and "express" in seg and (hits_prod or not in_sandbox):
             return "BUILD-03 Firewall: GCP Express Starter Tier onboarding is prohibited outside crucible-sandbox."
         if hits_prod and stem == "firebase" and "deploy" in seg[1:]:

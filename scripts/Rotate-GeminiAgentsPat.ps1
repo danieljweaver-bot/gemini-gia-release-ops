@@ -12,7 +12,7 @@ try {
         throw "PAT character length must be in 40..256; refusing to overwrite $SecretPath."
     }
     $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
-    for ($i = 0; $i -lt $sec.Length; $i++) {
+    foreach ($i in 0..($sec.Length - 1)) {
         $ch = [Runtime.InteropServices.Marshal]::ReadInt16($bstr, ($i * 2))
         if ($ch -lt 33 -or $ch -gt 126) {
             throw "PAT contains whitespace or non-ASCII characters; refusing to overwrite $SecretPath."

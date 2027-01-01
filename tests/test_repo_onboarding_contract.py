@@ -44,13 +44,16 @@ class RepoOnboardingContractTests(unittest.TestCase):
 
         checks = by_type["required_status_checks"]["parameters"]["required_status_checks"]
         ci_txt = WORKFLOW_PATH.read_text(encoding="utf-8")
+        self.assertIn("actions/setup-python@v5", ci_txt)
+        self.assertIn("python-version: '3.13'", ci_txt)
         self.assertEqual([c["context"] for c in checks], ["stage1_source_and_sbom", "stage2_unit_and_integration_tests"])
         for chk in checks:
             self.assertEqual(chk["integration_id"], 15368)
             self.assertIn(f"  {chk['context']}:", ci_txt)
 
         owners_txt = CODEOWNERS_PATH.read_text(encoding="utf-8")
-        self.assertIn("@danieljweaver-controller", owners_txt)
+        for protected in ("/gia-release-ops/plugin.json", "/gia-release-ops/rules/AGENTS.md", "/scripts/"):
+            self.assertIn(f"{protected} @danieljweaver-controller", owners_txt)
 
         plugin_ver = json.loads(PLUGIN_JSON_PATH.read_text(encoding="utf-8"))["version"]
         self.assertIn(f"v{plugin_ver}", ONBOARD_PS1.read_text(encoding="utf-8"))
@@ -85,18 +88,22 @@ class RepoOnboardingContractTests(unittest.TestCase):
 
         init_txt = INIT_PS1.read_text(encoding="utf-8")
         self.assertNotIn("Python314", init_txt)
+        self.assertIn("Invoke-CheckedGit", init_txt)
         self.assertIn('merge-base --is-ancestor main integration', init_txt)
         self.assertIn('$_.enforcement -eq "active"', init_txt)
 
         ps_bin = shutil.which("powershell.exe") or shutil.which("pwsh")
         if ps_bin is not None:
-            # 1. Real PowerShell Language.Parser AST verification across all .ps1 files (L#56 45s budget)
+            # 1. Real PowerShell Language.Parser AST verification + zero-semicolon check (L#56 45s budget)
             ast_cmd = (
                 "$errs = @(); "
                 "foreach ($p in @([Console]::In.ReadToEnd() -split \"`r?`n\" | Where-Object { $_ })) { "
                 "  $t = $null; $e = $null; "
                 "  [void][System.Management.Automation.Language.Parser]::ParseFile($p, [ref]$t, [ref]$e); "
-                "  if ($e.Count -gt 0) { $errs += ($e | ForEach-Object { $_.ToString() }) } "
+                "  if ($e.Count -gt 0) { $errs += ($e | ForEach-Object { $_.ToString() }) }; "
+                "  if (($p -notlike '*.git-cred-gemini.ps1') -and (@($t | Where-Object { $_.Kind -eq [System.Management.Automation.Language.TokenKind]::Semi }).Count -gt 0)) { "
+                "    $errs += \"Semicolon token prohibited in $p\" "
+                "  } "
                 "}; "
                 "if ($errs.Count -gt 0) { [Console]::Error.WriteLine(($errs -join \"`n\")); exit 1 }"
             )

@@ -120,6 +120,7 @@ class SdkSecurityHarnessTests(unittest.TestCase):
         self.assertTrue(hooks.pre_tool_call_decide("finish", {"output": "clean summary"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "FILE:///C:/Windows/win.ini"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://C:/Windows/win.ini"})["allow"])
+        self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://a:8080/docs/notes.md"})["allow"])
         self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://evil.example/share/secret.txt"})["allow"])
         with patch("sdk_path_guard.os.name", "posix"):
             self.assertFalse(hooks.pre_tool_call_decide("read_file", {"uri": "file://C:/Windows/win.ini"})["allow"])

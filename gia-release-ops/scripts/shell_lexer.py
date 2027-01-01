@@ -69,7 +69,7 @@ def _strip_prefixes(seg: list[str]) -> list[str]:
     """Strip leading KEY=VALUE assignments and env/npx/pnpx prefix wrappers."""
     idx = 0
     while idx < len(seg):
-        tok, stem = seg[idx], Path(seg[idx]).stem.lower()
+        tok, stem = seg[idx], Path(seg[idx].replace("\\", "/")).stem.lower()
         if "=" in tok and not tok.startswith("-") and tok.index("=") > 0:
             idx += 1
         elif stem in _PREFIX_WRAPPERS:
@@ -93,7 +93,7 @@ def unwrap_segments(command: str, depth: int = 0) -> list[list[str]]:
         if any(t.startswith(("-enc", "/enc")) for t in seg[1:]):
             raise ValueError("Encoded shell commands (-EncodedCommand) are prohibited by boundary guard.")
         out.append(seg)
-        stem = Path(seg[0]).stem.lower()
+        stem = Path(seg[0].replace("\\", "/")).stem.lower()
         if stem in _SHELL_STEMS:
             if stem in ("invoke-expression", "iex") and len(seg) >= 2:
                 out.extend(unwrap_segments(" ".join(seg[1:]), depth + 1))

@@ -2,9 +2,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Recorded Lanes | 21 |
-| Total Gate Critiques | 30 |
-| Open One-Way Escalations | 1 |
+| Total Recorded Lanes | 27 |
+| Total Gate Critiques | 43 |
+| Open One-Way Escalations | 0 |
 | Blocked One-Way Attempts | 0 |
 | Open AAR Lessons | 0 |
 | Coordinator Token Share | 0.0% (0 / 0) |
@@ -13,6 +13,12 @@
 
 | ID | Unit | Slice | Role | Tier | Status | Summary |
 |---|---|---|---|---|---|---|
+| 27 | U-POLISH | S4B-ROTATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-U-POLISH-01 & 03 + Nits 1..2: 0-semicolon AST TokenKind::Semi enforcement across Initialize-GiaReleaseOpsGit.ps1 (95 eff LOC) and Rotate-GeminiAgentsPat.ps1 (39 eff LOC), least-privilege contents:read ci.yml, and synced U-POLISH-aar.md. |
+| 26 | U-POLISH | S2B-LEXER | `security-engineer` | `flash` | COMPLETED | Remediated BF-U-POLISH-02: normalized Windows backslash binary stems in shell_lexer.py _strip_prefixes and unwrap_segments (83 eff LOC) with full-path powershell.exe and npx.cmd tests. |
+| 25 | U-POLISH | S4-GIT-INIT | `release-ops` | `flash` | COMPLETED | Added Invoke-CheckedGit 0 verification across git config and remote mutations in Initialize-GiaReleaseOpsGit.ps1 (96 eff LOC); 17/17 tests OK. |
+| 24 | U-POLISH | S3-SDK-GUARD | `security-engineer` | `flash` | COMPLETED | Restricted Windows file:// authority drive fallback in sdk_path_guard.py (83 eff LOC) to exact 2-char drive tokens so file://a:8080/... fails closed. |
+| 23 | U-POLISH | S2-FIREWALL | `security-engineer` | `flash` | COMPLETED | Normalized Windows backslash binary stems in starter_tier_firewall.py (26 eff LOC), added POSIX check_ios_mobile_lock drive test, and relaxed live open_escalations >= 0 invariant. |
+| 22 | U-POLISH | S1-GOV | `devops` | `flash` | COMPLETED | Expanded CODEOWNERS to plugin.json, rules/AGENTS.md, and scripts/ and pinned Python 3.13 via actions/setup-python@v5 in ci.yml (39 eff LOC). |
 | 21 | U-ONBOARD | S2B-POSIX-SDK | `security-engineer` | `flash` | COMPLETED | Hardened sdk_path_guard.py against foreign UNC file:// authorities and Windows drive-letter URIs/paths on POSIX hosts, verified with os.name=posix unit tests. |
 | 20 | U-ONBOARD | S2A-POSIX-MOBILE | `security-engineer` | `flash` | COMPLETED | Normalized Windows backslashes and blocked Windows drive paths on POSIX hosts in mobile_and_starter_guard.py so Linux CI and cross-OS payloads resolve identically. |
 | 19 | U-ONBOARD | S1C-ONBOARD-PR | `release-ops` | `flash` | COMPLETED | Remediated BF-ONBOARD-04,07 and Nits 3..5: single-carrier Complete-GiaReleaseOpsOnboarding.ps1 enforcing pre-push open-PR and APPROVED checks (L#33, L#64), run list CI gate, and v1.1.0 PR metadata. |
@@ -32,13 +38,24 @@
 | 5 | U-SESS1 | S1C | `builder-frontend` | `flash` | COMPLETED | Built WCAG 2.2 AAA strict-CSP SEP-1865 SecOps and Release Cockpit UI |
 | 4 | U-SESS1 | S1B | `builder-backend` | `flash` | COMPLETED | Built zero-egress SEP-1865 MCP App JSON-RPC 2.0 stdio server |
 | 3 | U-SESS1 | S1A | `builder-backend` | `flash` | COMPLETED | Built read-only SecOps soak, blackboard ?mode=ro, and -DryRun snapshot aggregator |
-| 2 | U-SESS1 | G1-SEC | `security-engineer` | `flash` | COMPLETED | Authored Gate 1 STRIDE, LLM01..10, ASI01..10, and INV-01 threat model for Endor Labs Agent Kit Phase 1 and BUILD-01..03, and queued Phase 2 Mixed-Door Ask #1. |
-| 1 | U-SESS1 | G1-UX | `ux-designer` | `flash` | COMPLETED | Authored WCAG 2.2 AAA and SEP-1865 strict-CSP UX contract for SecOps and Release Cockpit MCP App |
 
 ## Recent Gate Verdicts
 
 | ID | Unit | Slice | Gate | Reviewer | Verdict | Failed Checks |
 |---|---|---|---|---|---|---|
+| 43 | U-POLISH | S4B-ROTATE | G4 | `red-gm` | **PASS** | None |
+| 42 | U-POLISH | S4-GIT-INIT | G4 | `red-gm` | **PASS** | None |
+| 41 | U-POLISH | S3-SDK-GUARD | G4 | `red-gm` | **PASS** | None |
+| 40 | U-POLISH | S2B-LEXER | G4 | `red-gm` | **PASS** | None |
+| 39 | U-POLISH | S2-FIREWALL | G4 | `red-gm` | **PASS** | None |
+| 38 | U-POLISH | S1-GOV | G4 | `red-gm` | **PASS** | None |
+| 37 | U-POLISH | S4B-ROTATE | G3 | `static_gate` | **PASS** | None |
+| 36 | U-POLISH | S2B-LEXER | G3 | `static_gate` | **PASS** | None |
+| 35 | U-POLISH | ALL | G4 | `red-gm` | **FAIL** | Functional,Stable,Usable,Secure,Interoperable,Within budget |
+| 34 | U-POLISH | S4-GIT-INIT | G3 | `static_gate` | **PASS** | None |
+| 33 | U-POLISH | S3-SDK-GUARD | G3 | `static_gate` | **PASS** | None |
+| 32 | U-POLISH | S2-FIREWALL | G3 | `static_gate` | **PASS** | None |
+| 31 | U-POLISH | S1-GOV | G3 | `static_gate` | **PASS** | None |
 | 30 | U-ONBOARD | S2B-POSIX-SDK | G4 | `red-gm` | **PASS** | None |
 | 29 | U-ONBOARD | S2A-POSIX-MOBILE | G4 | `red-gm` | **PASS** | None |
 | 28 | U-ONBOARD | S2B-POSIX-SDK | G3 | `static_gate` | **PASS** | None |
@@ -51,16 +68,3 @@
 | 21 | U-ONBOARD | S1A-PAT-ROTATE | G3 | `static_gate` | **PASS** | None |
 | 20 | U-ONBOARD | S1-ONBOARD | G4 | `red-gm` | **FAIL** | Functional,Stable,Scalable,Secure,Interoperable,On time,Within budget |
 | 19 | U-ONBOARD | S1-ONBOARD | G3 | `static_gate` | **PASS** | None |
-| 18 | U-SESS2 | S2G-REMEDIATE-SDK | G4 | `red-gm` | **PASS** | None |
-| 17 | U-SESS2 | S2G-REMEDIATE-SDK | G3 | `static_gate` | **PASS** | None |
-| 16 | U-SESS2 | S2F-REMEDIATE | G4 | `red-gm` | **FAIL** | Functional,Stable,Secure,Interoperable |
-| 15 | U-SESS2 | S2F-REMEDIATE | G3 | `static_gate` | **PASS** | None |
-| 14 | U-SESS2 | ALL | G4 | `red-gm` | **FAIL** | Functional,Stable,Secure,Interoperable,Within budget |
-| 13 | U-SESS2 | S2C | G3 | `static_gate` | **PASS** | None |
-| 12 | U-SESS2 | S2B | G3 | `static_gate` | **PASS** | None |
-| 11 | U-SESS2 | S2A | G3 | `static_gate` | **PASS** | None |
-| 10 | U-SESS1 | ALL | G4 | `red-gm` | **PASS** | None |
-| 9 | U-SESS1 | S1F-REMEDIATE | G3 | `static_gate` | **PASS** | None |
-| 8 | U-SESS1 | ALL | G4 | `red-gm` | **FAIL** | Functional,Stable,Usable,Secure,Interoperable |
-| 7 | U-SESS1 | S1E | G3 | `static_gate` | **PASS** | None |
-| 6 | U-SESS1 | S1D2 | G3 | `static_gate` | **PASS** | None |
