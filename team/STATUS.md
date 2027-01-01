@@ -2,8 +2,8 @@
 
 | Metric | Value |
 |---|---|
-| Total Recorded Lanes | 28 |
-| Total Gate Critiques | 45 |
+| Total Recorded Lanes | 29 |
+| Total Gate Critiques | 47 |
 | Open One-Way Escalations | 0 |
 | Blocked One-Way Attempts | 0 |
 | Open AAR Lessons | 0 |
@@ -13,6 +13,7 @@
 
 | ID | Unit | Slice | Role | Tier | Status | Summary |
 |---|---|---|---|---|---|---|
+| 29 | U-LEARN | S1-LEARN | `learning-curator` | `flash` | COMPLETED | Promoted 5 approved /learn lessons across hybrid-chief-of-staff.md, ios-remote-and-cockpit/SKILL.md, and two-account-pr-release/SKILL.md with monotonic regression test (18/18 tests OK). |
 | 28 | U-CLOSEOUT | S1-DOCS | `tech-writer` | `flash` | COMPLETED | Authored Diataxis v1.1.0 reference/runbook docs/00-README-HANDOFF.md, series closeout & 2027-01-12 soak handoff ledger docs/01-antigravity-blog-build-series-closeout.md, synced READMEs to v1.1.0, and recorded U-CLOSEOUT-aar.md. |
 | 27 | U-POLISH | S4B-ROTATE | `security-engineer` | `flash` | COMPLETED | Remediated BF-U-POLISH-01 & 03 + Nits 1..2: 0-semicolon AST TokenKind::Semi enforcement across Initialize-GiaReleaseOpsGit.ps1 (95 eff LOC) and Rotate-GeminiAgentsPat.ps1 (39 eff LOC), least-privilege contents:read ci.yml, and synced U-POLISH-aar.md. |
 | 26 | U-POLISH | S2B-LEXER | `security-engineer` | `flash` | COMPLETED | Remediated BF-U-POLISH-02: normalized Windows backslash binary stems in shell_lexer.py _strip_prefixes and unwrap_segments (83 eff LOC) with full-path powershell.exe and npx.cmd tests. |
@@ -37,12 +38,13 @@
 | 7 | U-SESS1 | S1D2 | `security-engineer` | `flash` | COMPLETED | Built fail-closed BUILD-02 iOS Mobile Remote Control PreToolUse lock |
 | 6 | U-SESS1 | S1D1 | `security-engineer` | `flash` | COMPLETED | Built O(n) shell tokenizer and BUILD-03 Starter Tier production firewall |
 | 5 | U-SESS1 | S1C | `builder-frontend` | `flash` | COMPLETED | Built WCAG 2.2 AAA strict-CSP SEP-1865 SecOps and Release Cockpit UI |
-| 4 | U-SESS1 | S1B | `builder-backend` | `flash` | COMPLETED | Built zero-egress SEP-1865 MCP App JSON-RPC 2.0 stdio server |
 
 ## Recent Gate Verdicts
 
 | ID | Unit | Slice | Gate | Reviewer | Verdict | Failed Checks |
 |---|---|---|---|---|---|---|
+| 47 | U-LEARN | S1-LEARN | G4 | `red-gm` | **PASS** | None |
+| 46 | U-LEARN | S1-LEARN | G3 | `static_gate` | **PASS** | None |
 | 45 | U-CLOSEOUT | S1-DOCS | G4 | `red-gm` | **PASS** | None |
 | 44 | U-CLOSEOUT | S1-DOCS | G3 | `static_gate` | **PASS** | None |
 | 43 | U-POLISH | S4B-ROTATE | G4 | `red-gm` | **PASS** | None |
@@ -66,5 +68,3 @@
 | 25 | U-ONBOARD | S1B-GIT-INIT | G4 | `red-gm` | **PASS** | None |
 | 24 | U-ONBOARD | S1A-PAT-ROTATE | G4 | `red-gm` | **PASS** | None |
 | 23 | U-ONBOARD | S1C-ONBOARD-PR | G3 | `static_gate` | **PASS** | None |
-| 22 | U-ONBOARD | S1B-GIT-INIT | G3 | `static_gate` | **PASS** | None |
-| 21 | U-ONBOARD | S1A-PAT-ROTATE | G3 | `static_gate` | **PASS** | None |

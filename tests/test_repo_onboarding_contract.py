@@ -162,6 +162,24 @@ class RepoOnboardingContractTests(unittest.TestCase):
                     )
                     self.assertEqual(res.stdout, "")
 
+    def test_learned_skill_guardrails_and_zero_dash_hygiene(self) -> None:
+        skills_dir = REPO_ROOT / "gia-release-ops" / "skills"
+        cockpit_skill = skills_dir / "ios-remote-and-cockpit" / "SKILL.md"
+        pr_skill = skills_dir / "two-account-pr-release" / "SKILL.md"
+        for sp in (cockpit_skill, pr_skill):
+            raw = sp.read_bytes().replace(b"\r\n", b"\n")
+            self.assertNotIn(b"\r", raw, sp.name)
+            txt = raw.decode("utf-8", "strict")
+            self.assertTrue(txt.isascii(), sp.name)
+            self.assertNotIn("\u2014", txt, sp.name)
+            self.assertNotIn("\u2013", txt, sp.name)
+        cockpit_txt = cockpit_skill.read_text(encoding="utf-8")
+        for needle in ("open_secops_cockpit", "GetSidecars", "StopHookResult", "BuiltinTools.FINISH", "len(parsed.netloc) == 2"):
+            self.assertIn(needle, cockpit_txt)
+        pr_txt = pr_skill.read_text(encoding="utf-8")
+        for needle in ("gemini-gia-release-ops", "Rotate-GeminiAgentsPat.ps1", "credential.usehttppath", "TokenKind::Semi"):
+            self.assertIn(needle, pr_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

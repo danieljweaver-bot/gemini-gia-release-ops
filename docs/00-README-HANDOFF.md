@@ -50,9 +50,9 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass `
 ```
 - Checks `pr list --state open` and `pr view` before pushing `integration` (`L#33, L#64`), verifies active `Protect main` ruleset, waits for green `integration` `push` CI via `.gh-gemini.ps1 run list`, and requests `@danieljweaver-controller` review.
 
-### 2.4 Running the Hermetic Verification Suite (`17` Tests across `6` Suites)
+### 2.4 Running the Hermetic Verification Suite (`18` Tests across `6` Suites)
 ```powershell
 Set-Location "C:\Antigravity.Development\gia-release-ops-plugin"
 python -m unittest discover -s tests -v
 ```
-- Covers `test_ops_cockpit_data.py` (`2`), `test_ops_cockpit_mcp_server.py` (`4`), `test_ops_cockpit_ui.py` (`2`), `test_mobile_and_starter_guard.py` (`2`), `test_sdk_security_harness.py` (`5`), and `test_repo_onboarding_contract.py` (`2`, including real PowerShell `Language.Parser::ParseFile` and `0` `TokenKind::Semi` AST checks).
+- Covers `test_ops_cockpit_data.py` (`2`), `test_ops_cockpit_mcp_server.py` (`4`), `test_ops_cockpit_ui.py` (`2`), `test_mobile_and_starter_guard.py` (`2`), `test_sdk_security_harness.py` (`5`), and `test_repo_onboarding_contract.py` (`3`, including real PowerShell `Language.Parser::ParseFile`, `0` `TokenKind::Semi` AST checks, and `/learn` skill contract guards).
